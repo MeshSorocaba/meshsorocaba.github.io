@@ -182,7 +182,7 @@ Depois de configurada e instalada:
 2. Pelo app ou gerenciamento remoto, emita o comando de anúncio para forçar o repetidor a se anunciar.
 3. No CoreScope, expanda um anúncio recente e verifique as visualizações **Paths** e **Graph** — elas mostram quem está recebendo seus anúncios diretamente e via mesh.
 
-Se seu repetidor aparece no mapa e no MeshExplorer, parabéns! 🎉 Ele está operando e contribuindo para a Mesh Sorocaba.
+Se seu repetidor aparece no mapa, parabéns! 🎉 Ele está operando e contribuindo para a Mesh Sorocaba.
 
 ## Sumário de parâmetros
 
