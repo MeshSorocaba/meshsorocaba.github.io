@@ -66,7 +66,7 @@ Defina a latitude e longitude em formato decimal (ex.: -23.50, -47.46). Isso per
 ### Senhas
 
 - **Admin**: defina uma senha forte. É por ela que você acessará o gerenciamento remoto do repetidor.
-- **Guest**: se deixada em branco, qualquer usuário MeshCore poderá ver as informações do proprietário (_Owner Info_). Se preenchida, será exigida para visualizar esses dados.
+- **Guest**: se deixada em branco, qualquer usuário MeshCore poderá ver as informações do proprietário (_Owner Info_). Se preenchida, será exigida para visualizar esses dados. Normalmente deixamos em branco.
 
 ### Informações do proprietário (_Owner Info_)
 
@@ -78,11 +78,8 @@ Os anúncios informam à rede que o repetidor está ativo e onde está. O MeshCo
 
 | Parâmetro | Valor recomendado | Descrição |
 | :--- | :--- | :--- |
-| Advert Interval (min) | **360** | Intervalo entre anúncios diretos (0 hop). |
+| Advert Interval (min) | **60** | Intervalo entre anúncios diretos (0 hop). |
 | Flood Advert Interval (h) | **47** | Intervalo entre anúncios que inundam toda a rede. |
-
-!!! tip "Rede em crescimento"
-    Com poucos repetidores na região, intervalos mais curtos ajudam a rede a descobrir novos nós. Conforme a rede cresce, você pode aumentar esses valores para reduzir o tráfego de anúncios.
 
 ### Modo de repetição
 
@@ -102,11 +99,7 @@ Ajustar os atrasos de transmissão e recepção ajuda a reduzir colisões quando
 | :fontawesome-solid-building: **MÉDIO** | 1.0 | Prédios, torres baixas, morros. Conecta bairros. |
 | :fontawesome-solid-mountain: **ALTO** | 2.0 | Montanhas, picos, torres altas com visada de 360°. Espinha dorsal regional. |
 
-Para ativar o atraso de recepção (recomendado para a maioria dos cenários):
-
-```bash
-set rxdelay 3
-```
+Comando: `set rxdelay 3`
 
 Para entender em detalhes como funciona a temporização e a deduplicação de pacotes, consulte a página [Temporização e Deduplicação](../referencia/temporizacao-e-deduplicacao.md).
 
@@ -114,7 +107,7 @@ Para entender em detalhes como funciona a temporização e a deduplicação de p
 
 A detecção de loop faz o repetidor rejeitar pacotes flood que já circularam por ele, evitando que uma mesma mensagem seja retransmitida indefinidamente até o limite de 64 hops — o que gera uma enxurrada de pacotes e congestiona a rede.
 
-O recurso é configurado pelo comando `set loop.detect` e aceita quatro níveis:
+O recurso aceita quatro níveis:
 
 | Nível | Comportamento |
 | :--- | :--- |
@@ -123,23 +116,23 @@ O recurso é configurado pelo comando `set loop.detect` e aceita quatro níveis:
 | `moderate` | Equilíbrio entre tolerância e proteção. |
 | `strict` | Agressivo — descarta o pacote com pouquíssimas repetições do ID no caminho. |
 
-Defina como **minimal** para a maioria dos cenários. Isso protege a rede contra repetidores com firmware problemático que corrompem e retransmitem o mesmo pacote em loop.
+Valor recomendado: defina como **moderate** para a maioria dos cenários. 
 
-A lógica de detecção combina o nível escolhido com o tamanho do hash de caminho do pacote para determinar quantas vezes o ID do próprio repetidor pode aparecer no caminho antes de o pacote ser descartado:
-
-| Nível \ Hash | 1 byte | 2 bytes | 3 bytes |
-| :--- | :---: | :---: | :---: |
-| `minimal` | 4 | 2 | 1 |
-| `moderate` | 2 | 1 | 1 |
-| `strict` | 1 | 1 | 1 |
+Comando: `set loop.detect moderate`
 
 ### Multi ACKs
 
 **Ative** essa opção. Ela faz o repetidor enviar 2 confirmações em vez de 1, melhorando a experiência de gerenciamento remoto.
 
+Comando: `set multi.acks 1`
+
 ### AGC Reset
 
-Se perceber que o repetidor fica "surdo" após algum tempo de funcionamento, configure o intervalo de reset do AGC para um valor maior que 0 (o mínimo é 4). Quanto menor o valor, mais frequente será o reset. Valor recomendado: 300.
+Se perceber que o repetidor fica "surdo" após algum tempo de funcionamento, configure o intervalo de reset do AGC para um valor maior que 0 (o mínimo é 4). Quanto menor o valor, mais frequente será o reset. 
+
+Valor recomendado: 300
+
+Comando: `set agc.reset.interval 300`
 
 ## Gerenciamento remoto
 
@@ -187,7 +180,7 @@ A tabela abaixo resume todos os parâmetros que devem ser configurados em um rep
 | `set flood.advert.interval` | `47` | Intervalo (em horas) entre anúncios que inundam toda a rede. |
 | `set txdelay` | `0.5` / `1.0` / `2.0` | Fator de atraso antes de retransmitir flood. Use 0.5 (baixo), 1.0 (médio) ou 2.0 (alto) conforme a elevação. |
 | `set rxdelay` | `3` | Atraso de processamento para cópias recebidas com sinal fraco, dando prioridade a caminhos fortes. |
-| `set loop.detect` | `minimal` | Detecção de loop — descarta pacotes que já circularam pelo nó, evitando tempestades. |
+| `set loop.detect` | `moderate` | Detecção de loop — descarta pacotes que já circularam pelo nó. |
 | `set multi.acks` | `1` | Ativa envio de 2 confirmações em vez de 1, melhorando a confiabilidade do gerenciamento remoto. |
 | `set agc.reset.interval` | `300` | Intervalo (segundos) para reset do AGC. |
 | `set radio.rxgain` | `on` | Ativa o modo de ganho de recepção amplificado (SX12xx / LR1110, firmware ≥ 1.14.1). |
