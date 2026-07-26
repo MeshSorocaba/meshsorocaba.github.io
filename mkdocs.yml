@@ -34,6 +34,7 @@ nav:
     - Modo Repetidor: 
       - Configurando um Repetidor: configuracao/repeaters.md
       - Temporização e Deduplicação: referencia/temporizacao-e-deduplicacao.md
+      - Diagrama de Resolução de Problemas no MeshCore: configuracao/diagrama-de-resolucao-de-problemas-no-meshcore.md
     - Modo Observador: configuracao/observers.md
   - Ferramentas:
     - ferramentas/index.md
