@@ -185,3 +185,5 @@ A tabela abaixo resume todos os parâmetros que devem ser configurados em um rep
 | `set agc.reset.interval` | `300` | Intervalo (segundos) para reset do AGC. |
 | `set radio.rxgain` | `on` | Ativa o modo de ganho de recepção amplificado (SX12xx / LR1110, firmware ≥ 1.14.1). |
 | `set path.hash.mode` | `1` | Tamanho do hash de caminho nos anúncios. 1 = 2 bytes (65.536 IDs), necessário para redes com muitos repetidores. |
+| `region def` | `br br-sp br-sp-15` | Define o âmbito regional da região de Sorocaba, sem torná-lo padrão |
+| `region save` |  | Salva as alterações feitas no âmbito de região |
