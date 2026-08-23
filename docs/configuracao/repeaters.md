@@ -16,12 +16,13 @@ A boa notícia é que repetidores MeshCore não exigem hardware diferente dos co
 
 ## Gravação do firmware (Flashing)
 
-A forma mais simples de gravar o firmware MeshCore é usando o **web flasher** oficial.
+A forma mais simples de gravar o firmware MeshCore é usando o **web flasher**. Recomendamos que seja usado o web flasher da rede [MeshCore Portugal](https://meshcore.pt), que implementa várias melhorias ao firmware oficial, mas mantendo-se 100% compatível.
 
-1. Conecte o dispositivo ao computador usando um navegador baseado em Chromium (Chrome, Edge etc.) e acesse [https://flasher.meshcore.io/](https://flasher.meshcore.io/){:target="_blank"}.
+1. Conecte o dispositivo ao computador usando um navegador baseado em Chromium (Chrome, Edge etc.) e acesse [https://www.meshcore.pt/pt/tools/flasher](https://www.meshcore.pt/pt/tools/flasher){:target="_blank"}.
 2. Selecione o tipo do seu dispositivo. Você pode digitar o nome do fabricante e escolher a placa específica.
-3. Escolha o modo **"Repeater"**.
-4. Clique em **Flash**. Dependendo do hardware, pode ser necessário entrar no modo DFU antes. Se ocorrer um erro, tente novamente — geralmente funciona na segunda tentativa.
+3. Em **Função do Dispositivo**, escolha o modo **"Repetidor"**.
+4. Em **Tipo de repetidor**, escolha **"Normal"**.
+4. Se a instalação está sendo feita pela primeira vez, clique em **Nova instalação**. Caso contrário, se for apenas um upgrade de uma versão anterior, clique em **Atualização**. Dependendo do hardware, pode ser necessário entrar no modo DFU antes (clique duplo no botão físico de reset no aparelho). Se ocorrer um erro, tente novamente — geralmente funciona na segunda tentativa.
 5. Quando solicitado, selecione **"Configure via USB"**.
 
     !!! warning "Importante"
