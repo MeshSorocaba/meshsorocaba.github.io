@@ -138,6 +138,19 @@ Valor recomendado: 300
 
 Comando: `set agc.reset.interval 300`
 
+### Âmbito de região
+
+O **âmbito de região** (_region scope_) é um código embutido no cabeçalho dos pacotes que delimita a área em que o tráfego de inundação (_flood_) pode se propagar, evitando que mensagens locais (testes no canal público, _adverts_ mal configurados, pacotes de _wardriving_) saturem o tempo de ar de uma malha grande e a tornem inutilizável — um problema já observado em várias malhas internacionais. Em vez de rotear, a região atua como **filtro**: a repetidora inspeciona o código de transporte do pacote e só o encaminha se ele corresponder a uma região explicitamente permitida na sua configuração. No Brasil, adota-se uma hierarquia de três níveis baseada em ISO 3166 e no DDD (por exemplo, `br` para o país, `br-sp` para o estado de São Paulo e `br-sp-15` para a região de Sorocaba), combinada entre os operadores. O importante é não negar o tráfego sem âmbito (`*`) prematuramente: basta definir as regiões na sua repetidora e deixar que os usuários escolham o âmbito adequado por canal no aplicativo.
+
+Para configurar, entre no gerenciamento remoto e liste as regiões que a sua repetidora cobre — cada nome precisa ser escrito **exatamente** como o combinado, pois um único erro de digitação gera um hash SHA256 diferente e o tráfego é descartado em silêncio, sem erro nem aviso. A hierarquia é apenas organizacional: definir `br` **não** habilita `br-sp` automaticamente, então cada código precisa ser declarado de forma explícita. Para a região de Sorocaba, por exemplo:
+
+```
+region def br br-sp br-sp-15
+region save
+```
+
+Também é possível definir as regiões pelo botão **"Gerir Regiões"** da interface de gerenciamento remoto. Em qualquer caso, configure apenas regiões cuja cobertura a sua repetidora de fato alcança pelo rádio — listar regiões fora da área de cobertura só gera confusão sem benefício. Para saber mais, consulte o artigo [Como funcionam as regiões no MeshCore](https://meshcore.com.br/como-funcionam-as-regioes-no-meshcore/){:target="_blank"}.
+
 ## Gerenciamento remoto
 
 Antes de instalar o repetidor em um local de difícil acesso, pratique o gerenciamento remoto usando um companion:
