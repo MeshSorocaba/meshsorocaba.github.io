@@ -79,8 +79,11 @@ Os anúncios informam à rede que o repetidor está ativo e onde está. O MeshCo
 
 | Parâmetro | Valor recomendado | Descrição |
 | :--- | :--- | :--- |
-| Advert Interval (min) | **60** | Intervalo entre anúncios diretos (0 hop). |
-| Flood Advert Interval (h) | **47** | Intervalo entre anúncios que inundam toda a rede. |
+| Advert Interval (min) | **0** (desativado) | Intervalo entre anúncios diretos (0 hop). |
+| Flood Advert Interval (h) | **23** | Intervalo entre anúncios que inundam toda a rede. |
+
+!!! tip "Por que desativar o anúncio de salto zero?"
+    O anúncio direto (0 hop) é redundante na maioria dos casos. Se o seu repetidor tem **linha de visada** com os repetidores da espinha dorsal, o anúncio por inundação (_flood_) já alcança toda a rede — incluindo esses repetidores — sem custo extra. Desativar o anúncio de salto zero (definindo `Advert Interval` como `0`) economiza tempo no ar e reduz tráfego desnecessário.
 
 ### Modo de repetição
 
@@ -177,8 +180,8 @@ A tabela abaixo resume todos os parâmetros que devem ser configurados em um rep
 | Parâmetro CLI | Valor sugerido | O que faz |
 | :--- | :--- | :--- |
 | `set radio 923.125,62.5,8,8` | `923.125,62.5,8,8` | Define frequência (MHz), largura de banda (kHz), fator de espalhamento e taxa de codificação do rádio. |
-| `set advert.interval` | `360` | Intervalo (em minutos) entre anúncios diretos (0 hop). Valor arredondado para múltiplo de 2. |
-| `set flood.advert.interval` | `47` | Intervalo (em horas) entre anúncios que inundam toda a rede. |
+| `set advert.interval` | `0` | Intervalo (em minutos) entre anúncios diretos (0 hop). `0` desativa (recomendado) — o anúncio por inundação já cobre nós com linha de visada. |
+| `set flood.advert.interval` | `23` | Intervalo (em horas) entre anúncios que inundam toda a rede. |
 | `set txdelay` | `0.5` / `1.0` / `2.0` | Fator de atraso antes de retransmitir flood. Use 0.5 (baixo), 1.0 (médio) ou 2.0 (alto) conforme a elevação. |
 | `set rxdelay` | `3` | Atraso de processamento para cópias recebidas com sinal fraco, dando prioridade a caminhos fortes. |
 | `set loop.detect` | `moderate` | Detecção de loop — descarta pacotes que já circularam pelo nó. |
