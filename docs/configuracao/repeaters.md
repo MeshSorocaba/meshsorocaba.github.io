@@ -83,7 +83,7 @@ Os anúncios informam à rede que o repetidor está ativo e onde está. O MeshCo
 | Flood Advert Interval (h) | **23** | Intervalo entre anúncios que inundam toda a rede. |
 
 !!! tip "Por que desativar o anúncio de salto zero?"
-    O anúncio direto (0 hop) é redundante na maioria dos casos. Se o seu repetidor tem **linha de visada** com os repetidores da espinha dorsal, o anúncio por inundação (_flood_) já alcança toda a rede — incluindo esses repetidores — sem custo extra. Desativar o anúncio de salto zero (definindo `Advert Interval` como `0`) economiza tempo no ar e reduz tráfego desnecessário.
+    O anúncio direto (0 hop) é redundante na maioria dos casos. O anúncio por inundação (_flood_) já alcança toda a rede — incluindo esses repetidores — sem custo extra. Desativar o anúncio de salto zero (definindo `Advert Interval` como `0`) economiza tempo no ar e reduz tráfego desnecessário.
 
 ### Modo de repetição
 
